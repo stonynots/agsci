@@ -1,0 +1,15 @@
+.{
+    .name = .agsci,
+    .version = "0.0.0",
+    // Generated once by `zig init`; never change it.
+    .fingerprint = 0xe88851cb1ead5b67, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "LICENSE",
+        "README.md",
+    },
+}
