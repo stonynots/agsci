@@ -2,3 +2,11 @@
 zig-out/
 zig-pkg/
 *.o
+
+# Data and results stay out of git
+data/*
+!data/sources.zon
+results/
+*.fastq*
+*.fq*
+*.bam

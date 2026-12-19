@@ -1,0 +1,27 @@
+# CI: checks every push and pull request on GitHub.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
+      - name: Format check
+        run: zig fmt --check src build.zig
+
+      - name: Tests
+        run: zig build test --summary all
+
+      - name: No file over 200 KB
+        run: |
+          big=$(git ls-files -z | xargs -0 stat -c '%s %n' | awk '$1 > 204800')
+          if [ -n "$big" ]; then echo "Files over 200 KB:"; echo "$big"; exit 1; fi

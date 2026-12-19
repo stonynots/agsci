@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && zig fmt src build.zig >/dev/null 2>&1 || true",
+            "statusMessage": "zig fmt"
+          }
+        ]
+      }
+    ]
+  }
+}
