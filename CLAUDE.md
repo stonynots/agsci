@@ -7,7 +7,7 @@ Learning agricultural science (RNA-seq and spatial transcriptomics) by building 
 - Zig's standard library changes between versions: check the 0.17.1 std source before using I/O APIs.
 - Every Zig tool has tests; `zig build test` must pass.
 - Docs in English. Lesson notes go in `docs/learn/`, the plan in `docs/plan.md`.
-- Keep the repo compact: never commit data or build output; figures go in `docs/figures/`, under ~200 KB each.
+- Keep the repo compact: never commit data or build output; figures go in `docs/figures/`, under ~1 MB each.
 - No names of the professor or lab in public files; cite only published papers and data.
 - One branch and one pull request per session; the owner merges.
 

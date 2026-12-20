@@ -40,7 +40,7 @@ The one living plan for this repo: every change to the plan goes here, through t
   - 生成 kinari background, 墨 sumi text, 藍 ai links and headings, 朱 shu highlights; 臙脂 enji muscle, 象牙 zouge fat.
   - Contrast and colour-blind safety checked; exact hex values fixed when the pages are built.
 - Fonts: Helvetica for text (then Hiragino Sans / Noto Sans JP); JetBrains Mono for code and numbers, from Google Fonts. One layout + one small CSS file.
-- Visuals: SVG drawings in one shared style; PNG screenshots only when needed, under ~200 KB each, in `docs/figures/`.
+- Visuals: SVG drawings in one shared style; PNG screenshots only when needed, under ~1 MB each, in `docs/figures/`.
 - One Actions workflow: tests on every push; later, on `main`, build the `.wasm` and publish Pages.
 - Zig skills grow along the way: files → loops and tests → hash maps → structs and maths → wasm → 2D arrays.
 
@@ -50,7 +50,7 @@ We can stop at any session, adjust the rest of this map, then sail on.
 ### Leg 0 · Rigging: CI first
 - S0 🐳 A tiny Zig scaffold + one test + the Actions workflow + `CLAUDE.md` + `REVIEW.md` + a formatting hook.
   - `build.zig`, `build.zig.zon`, `src/main.zig` (the CLI), `src/root.zig` (one test).
-  - `.github/workflows/ci.yml`: on every push and pull request, `zig fmt --check`, `zig build test`, and no file over 200 KB.
+  - `.github/workflows/ci.yml`: on every push and pull request, `zig fmt --check`, `zig build test`, and no file over 1 MB.
   - `.gitignore` keeps data, results and sequencing files out of git (except `data/sources.zon`).
   - `.claude/settings.json`: after Claude edits a file, `zig fmt` tidies the Zig code.
   - Done: tests green on the Mac, in Codespaces and in Actions. Lesson note: [s0-rigging](learn/s0-rigging.md).
