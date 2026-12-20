@@ -1,0 +1,18 @@
+// The data catalogue: one entry per dataset. `agsci fetch <name>` reads it.
+// Run names start with their group ("wagyu_1" is in group "wagyu").
+.{
+    .{
+        .name = "wagyu_muscle",
+        .title = "Longissimus muscle RNA-seq: Japanese Black (Wagyu) vs Chinese Red Steppes",
+        .geo = "GSE161967",
+        .project = "PRJNA680176",
+        .runs = .{
+            .{ .name = "wagyu_1", .run = "SRR13107018" },
+            .{ .name = "wagyu_2", .run = "SRR13107019" },
+            .{ .name = "wagyu_3", .run = "SRR13107020" },
+            .{ .name = "steppe_1", .run = "SRR13107021" },
+            .{ .name = "steppe_2", .run = "SRR13107022" },
+            .{ .name = "steppe_3", .run = "SRR13107023" },
+        },
+    },
+}
