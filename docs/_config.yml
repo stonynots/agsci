@@ -1,0 +1,3 @@
+# GitHub Pages builds this folder with Jekyll. Markdown pages use _layouts/default.html.
+title: agsci
+description: Learning RNA-seq and spatial transcriptomics by building small tools in Zig

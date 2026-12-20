@@ -12,7 +12,7 @@ It doesn't build anything itself; it lists the jobs.
 | `zig build test` | run every `test` block |
 
 ## 2. `test` blocks: checks that live next to the code
-From [`src/root.zig`](../../src/root.zig):
+From [`src/root.zig`](https://github.com/stonynots/agsci/blob/main/src/root.zig):
 
 ```zig
 test "usage names the program and its version" {
@@ -26,7 +26,7 @@ test "usage names the program and its version" {
 Run the function, catch what it prints, check it. If the check is false, the test fails.
 
 ## 3. CI: the harbour inspector on GitHub
-On every push, GitHub starts a fresh Linux machine, installs Zig 0.17.1 and runs three checks ([`ci.yml`](../../.github/workflows/ci.yml)):
+On every push, GitHub starts a fresh Linux machine, installs Zig 0.17.1 and runs three checks ([`ci.yml`](https://github.com/stonynots/agsci/blob/main/.github/workflows/ci.yml)):
 1. format: `zig fmt --check`
 2. tests: `zig build test`
 3. size: no file over 1 MB
@@ -41,12 +41,12 @@ Green ✓ = all passed. Red ✗ = something to fix before merging.
 So `steps:` holds a list; each step either uses a ready-made action (`uses:`) or runs a command (`run:`).
 
 ## 5. `CLAUDE.md` and `REVIEW.md`: rules pinned in the cabin
-- [`CLAUDE.md`](../../CLAUDE.md): project rules any Claude session reads first.
-- [`REVIEW.md`](../../REVIEW.md): what `/code-review` treats as important (blocks the merge) and what is only a nit.
+- [`CLAUDE.md`](https://github.com/stonynots/agsci/blob/main/CLAUDE.md): project rules any Claude session reads first.
+- [`REVIEW.md`](https://github.com/stonynots/agsci/blob/main/REVIEW.md): what `/code-review` treats as important (blocks the merge) and what is only a nit.
 - Reviews follow `REVIEW.md` only once it is on `main`.
 
 ## 6. Hooks and `zig fmt`: the automatic tidy-up
-- A hook is a trigger: "after Claude edits a file, run `zig fmt`" ([`.claude/settings.json`](../../.claude/settings.json)).
+- A hook is a trigger: "after Claude edits a file, run `zig fmt`" ([`.claude/settings.json`](https://github.com/stonynots/agsci/blob/main/.claude/settings.json)).
 - `zig fmt` fixes spacing and layout, so all Zig code looks the same.
 - CI's format check catches anything the hook misses.
 

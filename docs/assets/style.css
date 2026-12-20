@@ -1,0 +1,39 @@
+/* Traditional Japanese colours (和色). Text contrast on kinari: sumi 6.8:1, ai 6.8:1, enji 5.2:1; shu 3.2:1. */
+:root {
+  --kinari: #FBFAF5; /* 生成 unbleached silk: background */
+  --sumi: #595857;   /* 墨 ink: text */
+  --ai: #165E83;     /* 藍 indigo: headings, links */
+  --shu: #EB6101;    /* 朱 vermilion: accents only (too light for text) */
+  --enji: #B94047;   /* 臙脂 crimson: muscle */
+  --zouge: #F8F4E6;  /* 象牙 ivory: code and table backgrounds */
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--kinari); color: var(--sumi);
+  font: 17px/1.65 Helvetica, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+header, main, footer { max-width: 50rem; margin: 0 auto; padding: 0 1.25rem; }
+header {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  padding-top: 1.25rem; padding-bottom: .75rem; border-bottom: 3px solid var(--shu);
+}
+.brand { font-weight: bold; font-size: 1.3rem; text-decoration: none; }
+nav a { margin-left: 1rem; }
+main { padding-top: 1rem; padding-bottom: 3rem; }
+footer { font-size: .85rem; padding-bottom: 2rem; border-top: 1px solid var(--zouge); padding-top: 1rem; }
+h1, h2, h3 { color: var(--ai); line-height: 1.25; }
+h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--zouge); padding-bottom: .2rem; }
+a { color: var(--ai); }
+a:hover { color: var(--enji); }
+code, pre { font-family: "JetBrains Mono", Menlo, monospace; font-size: .85em; background: var(--zouge); }
+code { padding: .1em .3em; border-radius: 3px; }
+pre { padding: .9rem 1rem; overflow-x: auto; border-left: 3px solid var(--ai); border-radius: 3px; }
+pre code { padding: 0; background: none; }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .92em; }
+th, td { padding: .35rem .7rem; border-bottom: 1px solid var(--zouge); text-align: left; }
+th { color: var(--ai); }
+td code { white-space: nowrap; }
+img { max-width: 100%; height: auto; border: 1px solid var(--zouge); }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 3px solid var(--shu); background: var(--zouge); }
+details { margin: .5rem 0; }
+summary { cursor: pointer; color: var(--ai); }

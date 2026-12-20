@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150" font-family="Helvetica, 'Hiragino Sans', sans-serif" font-size="13" fill="#595857">
+<title>The pipeline route: fetch, QC, trim, Salmon, genes, DESeq2</title>
+<rect width="100%" height="100%" fill="#FBFAF5"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EB6101"/></marker></defs>
+<g stroke="#EB6101" stroke-width="2" marker-end="url(#arrow)">
+<path d="M112 60H138"/><path d="M232 60H258"/><path d="M352 60H378"/><path d="M472 60H498"/><path d="M592 60H618"/>
+</g>
+<g fill="#F8F4E6" stroke="#165E83" stroke-width="2">
+<rect x="20" y="30" width="92" height="60" rx="10"/><rect x="140" y="30" width="92" height="60" rx="10"/>
+<rect x="260" y="30" width="92" height="60" rx="10"/><rect x="380" y="30" width="92" height="60" rx="10"/>
+<rect x="500" y="30" width="92" height="60" rx="10"/><rect x="620" y="30" width="120" height="60" rx="10"/>
+</g>
+<g text-anchor="middle" font-weight="bold" fill="#165E83">
+<text x="66" y="56">1 Fetch</text><text x="186" y="56">2 QC</text><text x="306" y="56">3 Trim</text>
+<text x="426" y="56">4 Count</text><text x="546" y="56">5 Genes</text><text x="680" y="56">6 Compare</text>
+</g>
+<g text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="11">
+<text x="66" y="76">agsci fetch</text><text x="186" y="76">agsci qc</text><text x="306" y="76">agsci trim</text>
+<text x="426" y="76">salmon</text><text x="546" y="76">agsci norm</text><text x="680" y="76">DESeq2 (R)</text>
+</g>
+<g text-anchor="middle" font-size="11">
+<text x="66" y="112">reads from ENA</text><text x="186" y="112">quality chart</text><text x="306" y="112">clean reads</text>
+<text x="426" y="112">reads / transcript</text><text x="546" y="112">counts, CPM, TPM</text><text x="680" y="112">Wagyu vs Steppe</text>
+</g>
+<text x="20" y="140" font-size="11" opacity="0.8">agsci = our Zig tools · Salmon (C++) and DESeq2 (R) are standard tools we call</text>
+</svg>

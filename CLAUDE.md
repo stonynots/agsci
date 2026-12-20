@@ -15,4 +15,5 @@ Learning agricultural science (RNA-seq and spatial transcriptomics) by building 
 ## Commands
 - `zig build test`: run the tests
 - `zig build run -- <command>`: run the CLI
-- `cd docs && python3 -m http.server`: preview the site locally
+- `zig build run -- serve`: preview `docs/` at http://localhost:8000 (Zig, no Python)
+- `sh scripts/pipeline.sh`: run the whole bulk RNA-seq pipeline (needs salmon, fastp, R + DESeq2)
