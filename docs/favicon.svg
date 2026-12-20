@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>agsci: a small yacht</title>
+<rect width="64" height="64" rx="14" fill="#165E83"/>
+<path d="M30 9V42H11Z" fill="#FBFAF5"/>
+<path d="M34 17V42H51Z" fill="#F8F4E6" opacity="0.85"/>
+<path d="M9 46H55L48 55H16Z" fill="#EB6101"/>
+</svg>
