@@ -29,7 +29,7 @@ Run the function, catch what it prints, check it. If the check is false, the tes
 On every push, GitHub starts a fresh Linux machine, installs Zig 0.17.1 and runs three checks ([`ci.yml`](../../.github/workflows/ci.yml)):
 1. format: `zig fmt --check`
 2. tests: `zig build test`
-3. size: no file over 200 KB
+3. size: no file over 1 MB
 
 Green ✓ = all passed. Red ✗ = something to fix before merging.
 
@@ -53,7 +53,7 @@ So `steps:` holds a list; each step either uses a ready-made action (`uses:`) or
 ## Self-quiz
 
 1. Which command runs all the tests?
-2. You push a 500 KB picture. What happens on GitHub?
+2. You push a 2 MB photo. What happens on GitHub?
 3. Who triggers the hook: you, Claude, or GitHub?
 
 <details>

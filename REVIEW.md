@@ -3,7 +3,7 @@
 ## Important (blocks the merge)
 - Wrong results: off-by-one in reads or positions, wrong counts, wrong statistics.
 - A new Zig tool without tests, or `zig build test` failing.
-- Committed data, build output, secrets, or files over ~200 KB.
+- Committed data, build output, secrets, or files over ~1 MB.
 - Names of the professor or lab in public files.
 
 ## Nits (3 at most)
