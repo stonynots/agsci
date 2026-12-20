@@ -88,7 +88,8 @@ fn fetchCmd(ctx: Context, args: []const []const u8) !void {
 fn qcCmd(ctx: Context, args: []const []const u8) !void {
     const files = try positional(ctx.arena, args);
     if (files.len == 0) return error.Usage;
-    const max_reads = try std.fmt.parseInt(u64, option(args, "--reads", "18446744073709551615"), 10);
+    const reads_arg = option(args, "--reads", "all");
+    const max_reads = if (std.mem.eql(u8, reads_arg, "all")) std.math.maxInt(u64) else try std.fmt.parseInt(u64, reads_arg, 10);
     const names = try ctx.arena.alloc([]const u8, files.len);
     const stats = try ctx.arena.alloc(*qc.Stats, files.len);
     try qc.writeHeader(ctx.out);

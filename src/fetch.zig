@@ -58,7 +58,7 @@ fn download(client: *http.Client, gpa: std.mem.Allocator, io: Io, url: []const u
     var unzip: flate.Decompress = .init(response.reader(transfer_buf), .gzip, window);
     var reads: fastq.Reader = .init(&unzip.reader);
 
-    const out = try gz.Output.create(gpa, io, out_path);
+    const out = try gz.Output.createGzip(gpa, io, out_path);
     const count = copyReads(&reads, out.writer(), n) catch |err| {
         out.abort(gpa, io);
         return err;

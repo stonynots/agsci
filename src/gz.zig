@@ -44,11 +44,20 @@ pub const Output = struct {
     window: [flate.max_window_len]u8,
 
     pub fn create(gpa: std.mem.Allocator, io: Io, path: []const u8) !*Output {
+        return open(gpa, io, path, std.mem.endsWith(u8, path, ".gz"));
+    }
+
+    /// Like `create`, but always gzip, whatever the name ends with (e.g. "x.fastq.gz.part").
+    pub fn createGzip(gpa: std.mem.Allocator, io: Io, path: []const u8) !*Output {
+        return open(gpa, io, path, true);
+    }
+
+    fn open(gpa: std.mem.Allocator, io: Io, path: []const u8, gzip: bool) !*Output {
         const self = try gpa.create(Output);
         errdefer gpa.destroy(self);
         self.file = try Io.Dir.cwd().createFile(io, path, .{});
         self.file_writer = self.file.writer(io, &self.file_buf);
-        self.gz = std.mem.endsWith(u8, path, ".gz");
+        self.gz = gzip;
         if (self.gz) self.compress = try .init(&self.file_writer.interface, &self.window, .gzip, .fastest);
         return self;
     }
@@ -87,3 +96,18 @@ test "gzip round trip through a temporary folder" {
     const got = try in.reader().takeDelimiter('\n');
     try std.testing.expectEqualStrings("hello, yacht", got.?);
 }
+
+test "createGzip compresses even when the name ends in .part" {
+    const gpa = std.testing.allocator;
+    const io = std.testing.io;
+    var tmp = std.testing.tmpDir(.{});
+    defer tmp.cleanup();
+    const out = try Output.createGzip(gpa, io, try std.fmt.bufPrint(&path_buf, ".zig-cache/tmp/{s}/t.gz.part", .{tmp.sub_path}));
+    try out.writer().writeAll("hello\n");
+    try out.finish(gpa, io);
+    var magic: [2]u8 = undefined;
+    _ = try tmp.dir.readFile(io, "t.gz.part", &magic);
+    try std.testing.expectEqualSlices(u8, &.{ 0x1f, 0x8b }, &magic); // the gzip signature
+}
+
+var path_buf: [256]u8 = undefined;
