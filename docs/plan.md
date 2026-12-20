@@ -24,8 +24,8 @@ The one living plan for this repo: every change to the plan goes here, through t
 - One session at a time: a lesson (pictures, glossary, 3 questions), then a demo, then a note in `docs/learn/`.
 - Concise by default; go deeper on request or when a concept needs it.
 - To reach `main`: one branch + one pull request per session; CI checks it; `/code-review` checks it; the owner merges.
-- Project rules for Claude are in [`CLAUDE.md`](../CLAUDE.md); review rules in [`REVIEW.md`](../REVIEW.md).
-- Lessons and dead ends go in [`LEARNINGS.md`](../LEARNINGS.md), one line each.
+- Project rules for Claude are in [`CLAUDE.md`](https://github.com/stonynots/agsci/blob/main/CLAUDE.md); review rules in [`REVIEW.md`](https://github.com/stonynots/agsci/blob/main/REVIEW.md).
+- Lessons and dead ends go in [`LEARNINGS.md`](https://github.com/stonynots/agsci/blob/main/LEARNINGS.md), one line each.
 
 ## Decisions
 - Data: public Wagyu muscle RNA-seq (GSE161967), subsampled; pig muscle Visium for spatial. Never committed.
@@ -36,7 +36,7 @@ The one living plan for this repo: every change to the plan goes here, through t
   - Adding a dataset = adding a few lines. Optional: `agsci find wagyu` to search ENA for more.
 - Pages from `docs/`: each step shows its command, its output and its chart.
   - Before S13, preview privately: the private repo's file view shows `docs/` Markdown and SVGs. A Pages site is always public.
-  - Interactive `.html` (S14, S21): preview with `python3 -m http.server` in `docs/` (localhost:8000), or a private Codespaces port.
+  - Interactive `.html` (S14, S21): preview with `agsci serve` (localhost:8000), or a private Codespaces port.
 - Design: traditional Japanese colours (和色) everywhere: pages, SVGs, Zig charts, the 3D steak.
   - 生成 kinari background, 墨 sumi text, 藍 ai links and headings, 朱 shu highlights; 臙脂 enji muscle, 象牙 zouge fat.
   - Contrast and colour-blind safety checked; exact hex values fixed when the pages are built.

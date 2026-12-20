@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ '/' | relative_url }}">⛵ agsci</a>
+  <nav>
+    <a href="{{ '/pipeline.html' | relative_url }}">Pipeline</a>
+    <a href="{{ '/learn/' | relative_url }}">Lessons</a>
+    <a href="{{ '/plan.html' | relative_url }}">Plan</a>
+    <a href="https://github.com/stonynots/agsci">GitHub</a>
+  </nav>
+</header>
+<main>
+{{ content }}
+</main>
+<footer>
+  Code: MIT licence. Data: public, from GEO GSE161967 and Ensembl. Built with Zig, Salmon, fastp and DESeq2.
+</footer>
+</body>
+</html>

@@ -15,7 +15,7 @@ Add one line when something surprises us. Every "impossible" line says what we d
 ## Impossible here (and what we do instead)
 - STAR with the full cattle genome needs ~32 GB RAM; our Mac has 16 GB → Salmon, and STAR on one chromosome only (S9).
 - Cell Ranger / Space Ranger run on Linux only and need ~64 GB RAM → use their published outputs.
-- A GitHub Pages site is always public (private sites need Enterprise Cloud) → preview in the private repo's file view or with `python3 -m http.server`.
+- A GitHub Pages site is always public (private sites need Enterprise Cloud) → preview in the private repo's file view or with `agsci serve`.
 - GitHub's file view shows `.html` as source code → preview interactive pages locally.
 - Mermaid diagrams don't render on GitHub Pages → draw SVG.
 - "Kobe Beef" is a protected brand → our 3D model is called "Wagyu".
