@@ -48,3 +48,81 @@ sh scripts/pipeline.sh         # needs salmon, fastp, R + DESeq2
   Published in Li et al. 2023, *Int J Mol Sci* 24:387 ([doi:10.3390/ijms24010387](https://doi.org/10.3390/ijms24010387)) and Fang et al. 2021, *Front Vet Sci* 8:634577 ([doi:10.3389/fvets.2021.634577](https://doi.org/10.3389/fvets.2021.634577)).
 - Reference: Ensembl release 116, cattle genome ARS-UCD2.0 (cDNA).
 - Tools: Salmon (Patro et al. 2017, *Nat Methods*), fastp (Chen et al. 2018, *Bioinformatics*), DESeq2 (Love et al. 2014, *Genome Biol*).
+
+## The assignment
+
+The tools and steps to learn, as given to us: English translation first, then the Japanese original.
+
+> **RNA-seq analysis**
+>
+> *Preprocessing and quality control*
+>
+> - FastQC, fastp (removing low-quality sequences)
+> - and others
+>
+> *Mapping and quantification*
+>
+> - STAR + featureCounts
+> - Salmon (bulk)
+> - Cell Ranger (scRNA-seq)
+> - and others
+>
+> *Differential expression and functional analysis*
+>
+> - DESeq2
+> - edgeR (finding differentially expressed genes, DEGs)
+> - clusterProfiler (pathway analysis)
+> - and others
+>
+> **Spatial transcriptome analysis (Visium, Xenium, and others)**
+>
+> In addition to the usual RNA-seq processing, the analysis combines tissue images with location information (coordinates).
+>
+> *Primary processing (alignment with the image, quantification)*
+>
+> - Space Ranger (Visium)
+> - Xenium Ranger (Xenium)
+> - and others
+>
+> *Integrated analysis frameworks*
+>
+> - Seurat (R)
+> - Scanpy + Squidpy (Python)
+
+原文 (Japanese original):
+
+> **RNA-seq解析**
+>
+> *前処理・品質管理*
+>
+> - FastQC、fastp (低品質配列の除去)
+> - など
+>
+> *マッピング・定量*
+>
+> - STAR + featureCounts
+> - Salmon (Bulk)
+> - Cell Ranger (scRNA-seq)
+> - など
+>
+> *発現変動・機能解析*
+>
+> - DESeq2
+> - edgeR (DEG 抽出)
+> - clusterProfiler (パスウェイ解析)
+> - など
+>
+> **空間的トランスクリプトーム解析 (Visium / Xenium など)**
+>
+> 通常のRNA-seqの処理に加え、組織画像と位置情報（座標）を統合して解析します。
+>
+> *一次処理 (画像との位置合わせ・定量)*
+>
+> - Space Ranger (Visium)
+> - Xenium Ranger (Xenium)
+> - など
+>
+> *統合解析フレームワーク*
+>
+> - Seurat (R)
+> - Scanpy + Squidpy (Python)
