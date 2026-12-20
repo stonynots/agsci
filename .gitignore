@@ -10,3 +10,6 @@ results/
 *.fastq*
 *.fq*
 *.bam
+
+# macOS folder settings
+.DS_Store

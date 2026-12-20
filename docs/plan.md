@@ -25,6 +25,7 @@ The one living plan for this repo: every change to the plan goes here, through t
 - Concise by default; go deeper on request or when a concept needs it.
 - To reach `main`: one branch + one pull request per session; CI checks it; `/code-review` checks it; the owner merges.
 - Project rules for Claude are in [`CLAUDE.md`](../CLAUDE.md); review rules in [`REVIEW.md`](../REVIEW.md).
+- Lessons and dead ends go in [`LEARNINGS.md`](../LEARNINGS.md), one line each.
 
 ## Decisions
 - Data: public Wagyu muscle RNA-seq (GSE161967), subsampled; pig muscle Visium for spatial. Never committed.
