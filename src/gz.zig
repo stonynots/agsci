@@ -58,8 +58,13 @@ pub const Output = struct {
     }
 
     pub fn finish(self: *Output, gpa: std.mem.Allocator, io: Io) !void {
+        defer self.abort(gpa, io);
         if (self.gz) try self.compress.finish();
         try self.file_writer.interface.flush();
+    }
+
+    /// Closes the file without flushing; for when something went wrong.
+    pub fn abort(self: *Output, gpa: std.mem.Allocator, io: Io) void {
         self.file.close(io);
         gpa.destroy(self);
     }

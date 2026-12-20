@@ -33,8 +33,17 @@ pub fn parseFileReport(arena: std.mem.Allocator, text: []const u8) ![]const []co
 }
 
 /// Streams the gzip FASTQ at `url` and writes its first `n` reads to `out_path`.
-/// Returns how many reads were written (fewer if the file is shorter).
+/// Writes to `out_path.part` first and renames it at the end, so a broken
+/// download never looks finished. Returns how many reads were written.
 pub fn firstReads(client: *http.Client, gpa: std.mem.Allocator, io: Io, url: []const u8, out_path: []const u8, n: u64) !u64 {
+    var part_buf: [1024]u8 = undefined;
+    const part = try std.fmt.bufPrint(&part_buf, "{s}.part", .{out_path});
+    const count = try download(client, gpa, io, url, part, n);
+    try Io.Dir.cwd().rename(part, Io.Dir.cwd(), out_path, io);
+    return count;
+}
+
+fn download(client: *http.Client, gpa: std.mem.Allocator, io: Io, url: []const u8, out_path: []const u8, n: u64) !u64 {
     var req = try client.request(.GET, try std.Uri.parse(url), .{ .keep_alive = false });
     defer req.deinit();
     try req.sendBodiless();
@@ -50,12 +59,20 @@ pub fn firstReads(client: *http.Client, gpa: std.mem.Allocator, io: Io, url: []c
     var reads: fastq.Reader = .init(&unzip.reader);
 
     const out = try gz.Output.create(gpa, io, out_path);
+    const count = copyReads(&reads, out.writer(), n) catch |err| {
+        out.abort(gpa, io);
+        return err;
+    };
+    try out.finish(gpa, io);
+    return count;
+}
+
+fn copyReads(reads: *fastq.Reader, w: *Io.Writer, n: u64) !u64 {
     var count: u64 = 0;
     while (count < n) : (count += 1) {
         const rec = try reads.next() orelse break;
-        try fastq.write(out.writer(), rec);
+        try fastq.write(w, rec);
     }
-    try out.finish(gpa, io);
     return count;
 }
 

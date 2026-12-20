@@ -73,6 +73,10 @@ fn fetchCmd(ctx: Context, args: []const []const u8) !void {
         const urls = try retry(ctx.io, fetch.fastqUrls, .{ &client, ctx.arena, r.run });
         for (urls, 1..) |url, i| {
             const path = try std.fmt.allocPrint(ctx.arena, "{s}/{s}_{d}.fastq.gz", .{ out_dir, r.name, i });
+            if (Io.Dir.cwd().access(ctx.io, path, .{})) {
+                try ctx.out.print("  {s}: already here, skipped\n", .{path});
+                continue;
+            } else |_| {}
             const got = try retry(ctx.io, fetch.firstReads, .{ &client, ctx.gpa, ctx.io, url, path, n });
             try ctx.out.print("  {s} {s} -> {s}: {d} reads\n", .{ r.name, r.run, path, got });
             try ctx.out.flush();
@@ -213,14 +217,14 @@ pub fn baseName(path: []const u8) []const u8 {
     return name[0..end];
 }
 
-/// Calls `f` up to 3 times: ENA's servers sometimes drop a connection.
+/// Calls `f` up to 5 times: ENA's servers sometimes drop a connection.
 fn retry(io: Io, comptime f: anytype, args: anytype) @typeInfo(@TypeOf(f)).@"fn".return_type.? {
     var tries: u8 = 1;
     while (true) : (tries += 1) {
         return @call(.auto, f, args) catch |err| {
-            if (tries == 3) return err;
+            if (tries == 5) return err;
             std.log.warn("{t}, trying again", .{err});
-            try io.sleep(.fromSeconds(3), .awake);
+            try io.sleep(.fromSeconds(5), .awake);
             continue;
         };
     }

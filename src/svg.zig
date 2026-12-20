@@ -46,7 +46,8 @@ pub const Chart = struct {
         const x0 = c.x(c.x_min);
         const y0 = c.y(c.y_min);
         try c.w.print("<path d=\"M{d:.1} {d:.1}V{d:.1}H{d:.1}\" stroke=\"{s}\" fill=\"none\"/>\n", .{ x0, c.y(c.y_max), y0, c.x(c.x_max), sumi });
-        var v = c.x_min;
+        // Ticks sit on round numbers: 20, 40, 60, not 1, 21, 41.
+        var v = if (x_step > 0) @ceil(c.x_min / x_step) * x_step else c.x_min;
         while (x_step > 0 and v <= c.x_max + 1e-9) : (v += x_step) {
             try c.w.print("<text x=\"{d:.1}\" y=\"{d:.1}\" text-anchor=\"middle\">{d}</text>\n", .{ c.x(v), y0 + 16, v });
         }

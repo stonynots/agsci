@@ -113,7 +113,10 @@ pub fn writeGeneSvg(w: *Io.Writer, title: []const u8, t: Table, symbols: []const
     const c: svg.Chart = .{ .w = w, .x_min = 0.5, .x_max = @as(f64, @floatFromInt(symbols.len)) + 0.5, .y_min = 0, .y_max = @ceil(y_max / 2) * 2 };
     try c.begin(title);
     for (symbols, 1..) |sym, x| {
-        const g = t.findSymbol(sym) orelse continue;
+        const g = t.findSymbol(sym) orelse {
+            try w.print("<text x=\"{d:.1}\" y=\"{d:.1}\" text-anchor=\"middle\" font-style=\"italic\">{s}?</text>\n", .{ c.x(@floatFromInt(x)), c.y(0) + 16, sym });
+            continue;
+        };
         for (0..t.samples.len) |s| {
             const shift = (@as(f64, @floatFromInt(group_of[s])) - 0.5) * 0.3;
             const v = @log2(t.tpm[g * t.samples.len + s] + 1);
