@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>agsci: a DNA double helix</title>
+<rect width="64" height="64" rx="14" fill="#165E83"/>
+<g stroke="#F8F4E6" stroke-width="3.5" stroke-linecap="round" opacity="0.7">
+<path d="M22 9H42"/><path d="M24 27H40"/><path d="M21 32H43"/><path d="M24 37H40"/><path d="M22 55H42"/>
+</g>
+<g fill="none" stroke-width="6" stroke-linecap="round">
+<path d="M20 4C20 18 44 20 44 32S20 46 20 60" stroke="#FBFAF5"/>
+<path d="M44 4C44 18 20 20 20 32S44 46 44 60" stroke="#EB6101"/>
+</g>
+</svg>
