@@ -11,6 +11,14 @@ Add one line when something surprises us. Every "impossible" line says what we d
 - CI runs twice on a PR (once for the push, once for the PR). Harmless.
 - `gh` needs the `codespace` scope to manage Codespaces: `gh auth refresh -h github.com -s codespace`.
 - In the desktop app, the plan review shows only buttons, and approving means "start building". Discuss in plain chat instead.
+- ENA's file servers answer HTTPS with 403 but serve plain HTTP, and sometimes drop a connection → `agsci fetch` uses HTTP and tries 5 times; a broken file stays `.part`.
+- Our Wagyu reads use the old Phred+64 quality code ("j" = Q42), binned to 8 values → tools must detect it; fastp needs `--phred64`.
+- Ensembl 116 cattle (ARS-UCD2.0) has no PPARG gene symbol, and calls adiponectin "ADID", not ADIPOQ → check names before plotting.
+- Zig: never return a slice of a local buffer; it points at memory that is gone (our first `serve` sent garbage MIME types).
+- Zig: to clear the build cache, delete all of `.zig-cache`, not just `.zig-cache/o`.
+- Deciding by file name is fragile: `x.fastq.gz.part` doesn't end in `.gz`, so it was written uncompressed → `createGzip` says it outright, and a test guards it.
+- A shell pipe reports the exit code of its last command: `agsci fetch | grep` said "0" although fetch had failed.
+- Zig 0.17.1: `File.Writer.init` on stdout writes at its own position from 0, so `agsci ... > log` overwrote earlier lines → use `initStreaming`.
 
 ## Impossible here (and what we do instead)
 - STAR with the full cattle genome needs ~32 GB RAM; our Mac has 16 GB → Salmon, and STAR on one chromosome only (S9).
@@ -19,3 +27,5 @@ Add one line when something surprises us. Every "impossible" line says what we d
 - GitHub's file view shows `.html` as source code → preview interactive pages locally.
 - Mermaid diagrams don't render on GitHub Pages → draw SVG.
 - "Kobe Beef" is a protected brand → our 3D model is called "Wagyu".
+- edgeR's helper package `statmod` needs a Fortran compiler, which this Mac lacks → DESeq2 only for now.
+- R's `svg()` needs cairo + XQuartz, which this Mac lacks → R plots are PNG; Zig draws the SVG charts.

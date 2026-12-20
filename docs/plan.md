@@ -9,8 +9,9 @@ The one living plan for this repo: every change to the plan goes here, through t
 
 ## Where we are
 - S0 done 🐳 (2026-12-20).
+- Demo built early (2026-12-20), so there is something to show: the Zig tools `fetch`, `qc`, `trim`, `norm`, `serve`, this website, and the bulk pipeline (Salmon + DESeq2) on 1M read pairs per sample. See [pipeline](pipeline.md). 🔧 marks a session whose tools exist but whose lesson is still to come.
 - Discussed in detail: B1–B6, S1–S4. Still to discuss: S5 onward.
-- Next: B1.
+- Next: B1, then the lessons catch up with the tools.
 
 ## The assignment's main ideas
 - QC: FastQC, fastp → S6, S7
@@ -140,15 +141,15 @@ Each session: a lesson, a picture, 3 questions, and a note `docs/learn/<session>
   - Done when: we can read one FASTQ record and say what each line means.
 
 ### Leg 2 · Supplies
-- S5 Install the tools; pin versions; build `agsci fetch` + the catalogue; fetch the Wagyu data. Zig: HTTP, gzip, streams.
+- S5 🔧 Install the tools; pin versions; build `agsci fetch` + the catalogue; fetch the Wagyu data. Zig: HTTP, gzip, streams.
 
 ### Leg 3 · Bulk RNA-seq
-- S6 Reads and quality → fastp + a Zig QC report.
-- S7 Trimming → a Zig trimmer.
-- S8 k-mers → Salmon + a Zig k-mer counter.
+- S6 🔧 Reads and quality → fastp + a Zig QC report.
+- S7 🔧 Trimming → a Zig trimmer.
+- S8 k-mers → Salmon (🔧 running) + a Zig k-mer counter (later).
 - S9 Optional: STAR + featureCounts on one chromosome.
-- S10 Normalisation → Zig CPM / TPM.
-- S11 Differential expression → DESeq2, edgeR.
+- S10 🔧 Normalisation → Zig CPM / TPM.
+- S11 🔧 Differential expression → DESeq2 (edgeR needs a Fortran compiler: later).
 - S12 Pathways → clusterProfiler.
 - S13 ⚓ First demo: repo public, Pages live, share the link; cite sources.
 - S14 ✨ Live demo: Zig → WebAssembly, run in the browser.

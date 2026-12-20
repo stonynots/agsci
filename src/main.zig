@@ -7,7 +7,9 @@ pub fn main(init: std.process.Init) !void {
     const args = try init.minimal.args.toSlice(arena);
 
     var buf: [4096]u8 = undefined;
-    var stdout: Io.File.Writer = .init(.stdout(), init.io, &buf);
+    // Streaming: append where the shell left off, so `agsci ... >> log` never
+    // overwrites the start of a log file.
+    var stdout: Io.File.Writer = .initStreaming(.stdout(), init.io, &buf);
     const out = &stdout.interface;
     defer out.flush() catch {};
 

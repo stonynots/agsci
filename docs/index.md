@@ -13,6 +13,8 @@ We use public RNA-seq data: *longissimus dorsi* muscle from 3 Japanese Black (Wa
 
 ## What works today
 
+![The route: fetch, QC, trim, count, genes, compare](figures/route.svg)
+
 | Step | Tool | Made with |
 |---|---|---|
 | Fetch reads from ENA, subsampling while downloading | `agsci fetch` | Zig |
