@@ -38,13 +38,13 @@ The living plan for this repo. Finished sessions get a 🐳.
 ## Voyage map
 
 ### Leg 0 · Rigging: CI first
-- S0 A tiny Zig scaffold + one test + the Actions workflow + `CLAUDE.md` + `REVIEW.md` + a formatting hook.
+- S0 🐳 A tiny Zig scaffold + one test + the Actions workflow + `CLAUDE.md` + `REVIEW.md` + a formatting hook.
   - `build.zig`, `build.zig.zon`, `src/main.zig` (the CLI), `src/root.zig` (one test).
   - `.github/workflows/ci.yml`: on every push and pull request, `zig fmt --check`, `zig build test`, and no file over 200 KB.
   - `.gitignore` keeps data, results and sequencing files out of git.
   - `.claude/settings.json`: after Claude edits a file, `zig fmt` tidies the Zig code.
   - Learn: what `build.zig` does, Zig `test` blocks, what CI is, how to read YAML, CLAUDE.md, REVIEW.md, hooks, `zig fmt`.
-  - Done when: `zig build test` passes on the Mac, in Codespaces and in Actions, and the PR is merged.
+  - Done when: `zig build test` passes on the Mac, in Codespaces and in Actions, and the PR is merged. All done 2026-12-20; lesson note: [s0-rigging](learn/s0-rigging.md).
 
 ### Leg 1 · Harbour: background, no code
 Basics: agricultural science from zero. Each B session ends with a note `docs/learn/bN-*.md`, a short self-quiz, and new terms in `docs/learn/glossary.md`.
