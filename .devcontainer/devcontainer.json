@@ -4,5 +4,10 @@
   "postCreateCommand": "a=$(uname -m) && curl -fsSL https://ziglang.org/download/0.17.1/zig-$a-linux-0.17.1.tar.xz | sudo tar -xJ -C /opt && sudo ln -sf /opt/zig-$a-linux-0.17.1/zig /usr/local/bin/zig && zig version",
   "customizations": {
     "vscode": { "extensions": ["ziglang.vscode-zig"] }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    }
   }
 }
