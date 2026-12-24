@@ -12,6 +12,6 @@
     "ghcr.io/devcontainers/features/sshd:1": {
       "version": "latest"
     },
-    "ghcr.io/rocker-org/devcontainer-features/r-apt:1": {}
+    "ghcr.io/rocker-org/devcontainer-features/r-apt:1": { "vscodeRSupport": "lsp" }
   }
 }
