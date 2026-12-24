@@ -1,13 +1,17 @@
 {
-  "name": "Zig 0.17.1",
+  "name": "Zig 0.17.1 + R",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "postCreateCommand": "a=$(uname -m) && curl -fsSL https://ziglang.org/download/0.17.1/zig-$a-linux-0.17.1.tar.xz | sudo tar -xJ -C /opt && sudo ln -sf /opt/zig-$a-linux-0.17.1/zig /usr/local/bin/zig && zig version",
+  "postCreateCommand": {
+    "zig": "a=$(uname -m) && curl -fsSL https://ziglang.org/download/0.17.1/zig-$a-linux-0.17.1.tar.xz | sudo tar -xJ -C /opt && sudo ln -sf /opt/zig-$a-linux-0.17.1/zig /usr/local/bin/zig && zig version",
+    "r": "sudo apt-get update && sudo apt-get install -y r-cran-seurat r-cran-presto r-bioc-glmgampoi"
+  },
   "customizations": {
     "vscode": { "extensions": ["ziglang.vscode-zig"] }
   },
   "features": {
     "ghcr.io/devcontainers/features/sshd:1": {
       "version": "latest"
-    }
+    },
+    "ghcr.io/rocker-org/devcontainer-features/r-apt:1": {}
   }
 }
