@@ -30,7 +30,7 @@ We use public RNA-seq data: *longissimus dorsi* muscle from 3 Japanese Black (Wa
 ## Next on the chart
 
 - Lessons from the basics: agricultural science, genes, cattle, meat quality, the scientific method, public data.
-- Pathways (clusterProfiler), then single-cell and spatial transcriptomics.
+- Pathways (clusterProfiler), then single-cell and spatial transcriptomics with [Seurat](seurat.md).
 - The full route is in the [plan](plan.md); lesson notes are in [lessons](learn/).
 
 ## Try it

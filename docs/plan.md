@@ -17,7 +17,7 @@ The one living plan for this repo: every change to the plan goes here, through t
 - QC: FastQC, fastp → S6, S7
 - Mapping and counting: Salmon → S8; STAR + featureCounts → S9; Cell Ranger → S15
 - Differential expression and pathways: DESeq2, edgeR → S11; clusterProfiler → S12
-- Spatial (tissue image + coordinates): Space Ranger, Xenium Ranger → S16; Seurat → S17; Scanpy + Squidpy optional
+- Spatial (tissue image + coordinates): Space Ranger, Xenium Ranger → S16; [Seurat](seurat.md) → S15–S17; Scanpy + Squidpy optional
 
 ## Ground rules
 - English for study and docs; Japanese on request. KISS = Keep It Simple and Stylish.
@@ -155,8 +155,10 @@ Each session: a lesson, a picture, 3 questions, and a note `docs/learn/<session>
 - S14 ✨ Live demo: Zig → WebAssembly, run in the browser.
 
 ### Leg 4 · Spatial
-- S15 Single-cell basics.
-- S16 Spatial basics: Visium vs Xenium.
+Seurat has its own page: [what it is, install, the route in code](seurat.md).
+
+- S15 Single-cell basics → update R, install Seurat, run its PBMC 3k tutorial (2,700 blood cells).
+- S16 Spatial basics: Visium vs Xenium → Seurat's Visium mouse brain tutorial.
 - S17 Seurat on pig muscle Visium.
 - S18 A Zig spatial binner + heatmap.
 - S19 ⚓ Final demo; a Japanese summary if wanted.
