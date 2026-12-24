@@ -37,3 +37,13 @@ img { max-width: 100%; height: auto; border: 1px solid var(--zouge); }
 blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 3px solid var(--shu); background: var(--zouge); }
 details { margin: .5rem 0; }
 summary { cursor: pointer; color: var(--ai); }
+/* The interactive picture on the Seurat page */
+#seurat-map canvas { display: block; width: 100%; height: clamp(280px, 48vw, 400px); }
+#seurat-map p { min-height: 3.3em; margin: .5rem 0; }
+.map-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.map-row button {
+  font: inherit; font-size: .9rem; min-height: 2.5rem; padding: 0 .8rem; cursor: pointer;
+  color: var(--ai); background: none; border: 2px solid var(--ai); border-radius: 1.25rem;
+}
+.map-row button[aria-pressed=true] { color: var(--kinari); background: var(--ai); }
+.map-row button:focus-visible { outline: 3px solid var(--shu); outline-offset: 2px; }

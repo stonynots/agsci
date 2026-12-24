@@ -19,6 +19,7 @@ Add one line when something surprises us. Every "impossible" line says what we d
 - Deciding by file name is fragile: `x.fastq.gz.part` doesn't end in `.gz`, so it was written uncompressed → `createGzip` says it outright, and a test guards it.
 - A shell pipe reports the exit code of its last command: `agsci fetch | grep` said "0" although fetch had failed.
 - Zig 0.17.1: `File.Writer.init` on stdout writes at its own position from 0, so `agsci ... > log` overwrote earlier lines → use `initStreaming`.
+- An older R gets older ready-made packages: on this Mac R 4.4 offers Seurat 5.4.0, R 4.6 offers 6.0.1 → update R before installing Seurat.
 
 ## Impossible here (and what we do instead)
 - STAR with the full cattle genome needs ~32 GB RAM; our Mac has 16 GB → Salmon, and STAR on one chromosome only (S9).
